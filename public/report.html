@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report an item | Campus Lost &amp; Found</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site"><div class="bar"><a class="brand" href="/">Campus Lost &amp; Found</a><nav id="nav" aria-label="Main"></nav></div></header>
+<main>
+<div class="form-narrow panel">
+  <h1>Report an item</h1>
+  <div id="dupes" class="msg warn" hidden></div>
+  <div id="msg" class="msg err" hidden></div>
+  <form id="report-form" class="stack">
+    <div><label for="type">This item was</label><select id="type" name="type" required><option value="lost">Lost by me</option><option value="found">Found by me</option></select></div>
+    <div><label for="title">Item name</label><input id="title" name="title" required minlength="2" maxlength="100"></div>
+    <div><label for="category">Category</label><select id="category" name="category" required></select></div>
+    <div><label for="description">Description</label><textarea id="description" name="description" required maxlength="1000" placeholder="Colour, brand, marks, contents"></textarea></div>
+    <div><label for="location">Location</label><input id="location" name="location" required maxlength="100" placeholder="Where was it lost or found?"></div>
+    <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+    <div><label for="image">Photo (optional, max 2 MB)</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"></div>
+    <button class="btn" type="submit">Submit report</button>
+  </form>
+</div>
+</main>
+<script type="module" src="/js/report.js"></script>
+</body>
+</html>

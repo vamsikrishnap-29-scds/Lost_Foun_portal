@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Campus Lost &amp; Found</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site"><div class="bar"><a class="brand" href="/">Campus Lost &amp; Found</a><nav id="nav" aria-label="Main"></nav></div></header>
+<main>
+<div class="form-narrow panel">
+  <div class="tabs" role="tablist"><button class="btn sec" id="tab-login" role="tab" aria-selected="true" type="button">Log in</button><button class="btn sec" id="tab-register" role="tab" aria-selected="false" type="button">Create account</button></div>
+  <div id="msg" class="msg err" hidden></div>
+  <form id="login-form" class="stack">
+    <div><label for="l-email">University email</label><input id="l-email" type="email" required autocomplete="email"></div>
+    <div><label for="l-pass">Password</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+  <form id="register-form" class="stack" hidden>
+    <div><label for="r-name">Full name</label><input id="r-name" required minlength="2" maxlength="60" autocomplete="name"></div>
+    <div><label for="r-email">University email</label><input id="r-email" type="email" required autocomplete="email"></div>
+    <div><label for="r-pass">Password (8+ characters)</label><input id="r-pass" type="password" required minlength="8" autocomplete="new-password"></div>
+    <button class="btn" type="submit">Create account</button>
+  </form>
+</div>
+</main>
+<script type="module" src="/js/auth.js"></script>
+</body>
+</html>
