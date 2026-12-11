@@ -46,10 +46,11 @@ Import `postman/LostFound.postman_collection.json`, run `npm run seed`, then run
 bcrypt password hashing, JWT auth, role checks, input validation (client + server), regex-escaped search, Helmet headers, auth rate limiting, upload type/size limits, output escaping in the frontend.
 
 ## Deployment (Render + MongoDB Atlas)
-1. Create a free MongoDB Atlas cluster, add a DB user, allow network access, copy the connection string.
-2. Push to GitHub. On Render create a Web Service from the repo: build `npm install`, start `npm start`.
-3. Set env vars `MONGO_URI` and `JWT_SECRET`. Run `npm run seed` once locally with the Atlas URI to load sample data.
-4. Note: Render's free disk is ephemeral, so uploaded images may be lost on restart.
+1. Create a MongoDB Atlas cluster and database user. Configure Atlas network access so Render can connect, then copy the connection string for the `lostfound` database.
+2. Push the repository to GitHub and create a Render **Web Service** from it. Render detects `render.yaml` and configures the Node.js service; do not create a Static Site.
+3. In the Render service environment, set `MONGO_URI` to the Atlas connection string. Render generates `JWT_SECRET` automatically. The service listens on Render's `PORT` and exposes `/health` for health checks.
+4. To add demo data, run `npm run seed` locally with `MONGO_URI` set to the Atlas connection string. Seeding clears existing users, items, and claims before inserting samples.
+5. Render's free filesystem is ephemeral, so uploaded images may disappear after a restart or redeploy. Use persistent/object storage if uploads must be retained.
 
 ## AI-use disclosure
 Initial code scaffold was generated with Claude (Anthropic) and then reviewed, tested and understood by the author. *Edit this section to describe your own changes.*
